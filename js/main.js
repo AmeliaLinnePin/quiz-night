@@ -65,12 +65,20 @@ async function connect() {
  * On claude.ai, Editors can host. When self-hosted, the host logs in with the
  * admin password instead. The page reloads afterwards so every part of the
  * app starts again with the new access.
+ *
+ * A server that signs hosts in another way (for example with Google) provides
+ * user.renderLogin(element). It then draws its own sign-in in the box, in
+ * place of the password field, and reloads the page itself when done.
  */
 function showHostLogin() {
   $(platform.canHost ? '#adminOut' : '#adminForm').classList.remove('hide');
 
+  const ownLogin = !!platform.user.renderLogin;
+  if (ownLogin && !platform.canHost) platform.user.renderLogin($('#adminLogin'));
+
   $('#adminForm').addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (ownLogin) return;
     const message = $('#adminMsg');
     message.className = 'msg';
     message.textContent = 'Checking…';
