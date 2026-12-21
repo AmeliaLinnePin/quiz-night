@@ -31,7 +31,9 @@ async function connect() {
 
   const note = $('#roleNote');
   if (!db) {
-    note.textContent = 'Sign in to claude.ai to join or host a quiz.';
+    note.textContent = window.claude?.standalone
+      ? 'Cannot reach the quiz server. Check that it is running, then reload.'
+      : 'Sign in to claude.ai to join or host a quiz.';
   } else if (platform.canWrite === false && !platform.canHost) {
     note.textContent = 'You can view this page but not join games. Ask the quiz owner to share it with you as Contributor.';
   }
@@ -54,6 +56,37 @@ async function connect() {
   }
 
   if (db && platform.uid) offerToResume();
+  if (user?.login) showHostLogin();
+}
+
+// ---------- Host login (self-hosted version only) ----------
+
+/**
+ * On claude.ai, Editors can host. When self-hosted, the host logs in with the
+ * admin password instead. The page reloads afterwards so every part of the
+ * app starts again with the new access.
+ */
+function showHostLogin() {
+  $(platform.canHost ? '#adminOut' : '#adminForm').classList.remove('hide');
+
+  $('#adminForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = $('#adminMsg');
+    message.className = 'msg';
+    message.textContent = 'Checking…';
+    try {
+      await platform.user.login($('#adminPw').value);
+      location.reload();
+    } catch (error) {
+      message.className = 'msg err';
+      message.textContent = error.status === 403 ? 'Wrong password.' : 'Could not reach the server.';
+    }
+  });
+
+  $('#logoutBtn').addEventListener('click', async () => {
+    await platform.user.logout().catch(() => {});
+    location.reload();
+  });
 }
 
 function watchQuizzes() {

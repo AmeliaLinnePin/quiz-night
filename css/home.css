@@ -216,6 +216,25 @@
   color: var(--sub);
 }
 
+/* ---------- Host login (self-hosted version) ---------- */
+
+.admin h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.adminrow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  max-width: 480px;
+}
+
+.adminrow input {
+  flex: 1 1 200px;
+}
+
 /* ---------- Quiz list ---------- */
 
 .sec {

@@ -30,8 +30,12 @@ export const repeatHtml = (count, makeOne) => Array.from({ length: count }, make
  */
 export const assetUrl = (id) => (/^img\//.test(id) ? id : '/_blob/' + id);
 
-/** The artifact's public address. Join links and QR codes point here. */
-export const PAGE_URL = 'https://claude.ai/artifact/Jyzn8m7rn83Wad7EpaCRf5';
+/**
+ * The page's public address. Join links and QR codes point here.
+ * The self-hosted server sets QUIZ_PAGE_URL to its own address; on claude.ai
+ * it is the artifact's link.
+ */
+export const PAGE_URL = window.QUIZ_PAGE_URL || 'https://claude.ai/artifact/Jyzn8m7rn83Wad7EpaCRf5';
 
 /** A link that opens the page with the game code already filled in. */
 export const joinUrl = (code) => PAGE_URL + '#join-' + code;

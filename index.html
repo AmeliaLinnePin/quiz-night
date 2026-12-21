@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz night</title>
 <meta name="claude:search" content="A live multiplayer quiz game in the style of a classroom quiz show. A host builds quizzes with photo questions such as who is this person, with two to eight answers and one or more correct, then hosts a game that players join with a six digit code. Faster correct answers earn more points and a leaderboard shows after each question. The lobby shows a QR code for joining. Questions can also play a song clip from an uploaded MP4 on the host screen, with or without the video, and players can tap Play song to hear it on their phone. Themes can add snow, confetti, hearts, autumn leaves, bubbles or twinkling stars, and the leaderboard shows a bar for each player. Players make a small cartoon avatar: a person, cat, dog, cucumber, frog, robot, ghost, bear, alien, pizza, unicorn, donut, cactus, fox or penguin, with skin or fur colour, hair, eyes, mouth, a hat or accessory and a background. Demo modes run a game with simulated players, either as the host screen or as a player. Each quiz can have its own colour theme, such as Christmas with falling snow, Winter, Halloween, Summer or Party, or custom colours. Quizzes can include info slides with text and pictures, and the game ends with a random draw of who hosts the next quiz and a confetti celebration. Navy stage with orange, blue and light blue answer tiles marked by shapes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/avatars.css">
@@ -53,6 +52,14 @@
       <div class="quizzes" id="qzList"><div class="empty">Loading quizzes…</div></div>
     </div>
     <p class="note sec" id="roleNote"></p>
+    <!-- Self-hosted version only: the host unlocks editing with the admin password -->
+    <form class="sec admin hide" id="adminForm">
+      <h2>Host login</h2>
+      <p class="note">Enter the admin password to make and host quizzes.</p>
+      <div class="adminrow"><input type="password" id="adminPw" autocomplete="current-password" aria-label="Admin password" placeholder="Admin password"><button type="submit">Log in</button></div>
+      <p class="msg" id="adminMsg"></p>
+    </form>
+    <p class="sec admin hide" id="adminOut"><button type="button" class="ghost" id="logoutBtn">Log out of hosting</button></p>
   </div>
 </section>
 
@@ -81,7 +88,7 @@
 </section>
 
 <!-- QR codes for the join link -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="vendor/qrcode.min.js"></script>
 <!-- The app. See README.md for how the files fit together. -->
 <script type="module" src="js/main.js"></script>
 </body>
