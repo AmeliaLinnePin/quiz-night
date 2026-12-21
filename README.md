@@ -4,7 +4,7 @@ A live multiplayer quiz in the style of a classroom quiz show. A host shows
 questions on a big screen; players join on their phones with a 6-digit code
 or a QR code, and quick right answers score the most points.
 
-It runs as a Claude artifact: https://claude.ai/artifact/Jyzn8m7rn83Wad7EpaCRf5
+It runs as a Claude artifact on claude.ai.
 
 ## Who can do what
 
